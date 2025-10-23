@@ -1,0 +1,1224 @@
+<!doctype html>
+<!-- file: index.html -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pocket Classroom — Library · Author · Learn</title>
+
+    <!-- Fonts: Googleapis + Gstatic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap + Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* === YOUR ORIGINAL STYLES (unchanged) === */
+        :root {
+            --olive: #6b8b00;
+            --olive-rgba: 107, 139, 0;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --content-bg: rgba(0, 0, 0, 0.95);
+            --text-light: #efe9e6;
+            --gap: 18px;
+            --btn-radius: 999px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: #000;
+            color: var(--text-light);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(6px) saturate(1.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            z-index: 999;
+        }
+
+        .navbar-container {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        .navbar-brand {
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .logo-leaf {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--olive), #8fb000);
+            box-shadow: 0 6px 18px rgba(var(--olive-rgba), 0.14);
+        }
+
+        .navbar-glass .nav-link {
+            color: var(--olive);
+            font-weight: 600;
+            padding-left: 18px;
+            padding-right: 18px;
+            transition: color .15s ease;
+        }
+
+        .navbar-glass .nav-link:hover,
+        .navbar-glass .nav-link.active {
+            color: #fff;
+        }
+
+        .navbar-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .nav-spacer {
+            height: 72px;
+        }
+
+        .main-container {
+            padding: 28px var(--gap);
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .page-title {
+            font-family: 'Merriweather', serif;
+            font-size: 1.62rem;
+            margin: 0 0 6px 0;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all .45s cubic-bezier(.2, .9, .2, 1);
+        }
+
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0 0 14px 0;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all .45s .06s cubic-bezier(.2, .9, .2, 1);
+        }
+
+        .title-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-box {
+            background: var(--content-bg);
+            border: 2px solid rgba(var(--olive-rgba), 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 0 rgba(var(--olive-rgba), 0);
+            transition: box-shadow .22s ease, transform .18s ease;
+        }
+
+        .content-box:hover {
+            box-shadow: 0 20px 48px rgba(var(--olive-rgba), 0.18);
+            transform: translateY(-3px);
+        }
+
+        .lib-row {
+            display: flex;
+            gap: 18px;
+            margin-top: 8px;
+        }
+
+        .lib-card {
+            flex: 1;
+            min-height: 160px;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(var(--olive-rgba), 0.9);
+            background: rgba(0, 0, 0, 0.84);
+            transition: box-shadow .18s ease, transform .12s ease;
+        }
+
+        .lib-card:hover {
+            box-shadow: 0 18px 48px rgba(var(--olive-rgba), 0.12);
+            transform: translateY(-3px);
+        }
+
+        .lib-card h5 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .lib-card .muted {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: .92rem;
+        }
+
+        .icon-olive {
+            color: var(--olive) !important;
+            background: none !important;
+            border: 0;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .icon-olive:hover {
+            color: #eaf0d6;
+        }
+
+        .capsule-pills {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .capsule-pill {
+            background: var(--olive);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: var(--btn-radius);
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 700;
+            box-shadow: 0 10px 26px rgba(var(--olive-rgba), 0.18);
+            border: none;
+            cursor: pointer;
+            transition: transform .12s ease, box-shadow .12s ease;
+        }
+
+        .capsule-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(var(--olive-rgba), 0.25);
+        }
+
+        .field-box {
+            border-radius: 10px;
+            padding: 6px;
+            background: transparent;
+            transition: background .12s ease, box-shadow .12s ease;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .field-box:focus-within {
+            background: rgba(0, 0, 0, 0.90);
+            box-shadow: 0 18px 40px rgba(var(--olive-rgba), 0.12);
+            border-radius: 10px;
+        }
+
+        input.form-control,
+        textarea.form-control,
+        select.form-select {
+            background: rgba(0, 0, 0, 0.86);
+            border: 1.6px solid rgba(var(--olive-rgba), 0.9);
+            color: var(--text-light);
+            border-radius: 8px;
+            box-shadow: none;
+        }
+
+        input.form-control:focus,
+        textarea.form-control:focus,
+        select.form-select:focus {
+            outline: none;
+            box-shadow: 0 12px 28px rgba(var(--olive-rgba), 0.14);
+        }
+
+        .learn-card {
+            background: rgba(0, 0, 0, 0.92);
+            border: 2px dashed rgba(var(--olive-rgba), 0.9);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 12px 36px rgba(var(--olive-rgba), 0);
+        }
+
+        .learn-card:hover {
+            box-shadow: 0 20px 48px rgba(var(--olive-rgba), 0.12);
+        }
+
+        .submit-btn {
+            background: #000;
+            color: var(--olive);
+            border: 1.6px solid rgba(var(--olive-rgba), 0.95);
+            border-radius: 12px;
+            padding: 10px 34px;
+            font-weight: 700;
+            transition: all .18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(180deg, var(--olive), #8fb000);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(var(--olive-rgba), 0.28);
+            transform: translateY(-2px);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 2px solid rgba(var(--olive-rgba), 0.95);
+            background: #000;
+            color: var(--olive);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 26px rgba(var(--olive-rgba), 0.18);
+            z-index: 999;
+            transition: all .18s ease;
+        }
+
+        .fab:hover {
+            background: linear-gradient(180deg, var(--olive), #8fb000);
+            color: #fff;
+            box-shadow: 0 18px 40px rgba(var(--olive-rgba), 0.35);
+            transform: translateY(-4px);
+        }
+
+        footer.site-footer {
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .footer-video-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: .2;
+            pointer-events: none;
+        }
+
+        .footer-inner {
+            position: relative;
+            z-index: 2;
+            padding: 30px 0;
+        }
+
+        .col-title {
+            color: var(--olive);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .footer-inner a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-inner a:hover {
+            color: var(--olive);
+        }
+
+        .footer-icons a {
+            color: var(--olive);
+            font-size: 22px;
+            margin-right: 14px;
+            transition: .15s;
+        }
+
+        .footer-icons a:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width:992px) {
+            .lib-row {
+                flex-direction: column;
+            }
+
+            .nav-spacer {
+                height: 86px;
+            }
+
+            .navbar-container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+
+        @media (max-width:576px) {
+            .logo-leaf {
+                width: 30px;
+                height: 30px;
+            }
+
+            .fab {
+                width: 56px;
+                height: 56px;
+            }
+
+            .submit-btn {
+                padding: 8px 20px;
+            }
+        }
+
+        /* minimal flashcard + quiz tiny styles (non-invasive) */
+        .flashcard-shell {
+            perspective: 900px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .flashcard {
+            position: relative;
+            width: 100%;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.005));
+            border-radius: 8px;
+            padding: 18px;
+            transform-style: preserve-3d;
+            transition: transform 360ms ease;
+            backface-visibility: hidden;
+            color: var(--text-light);
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard .side {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        .flashcard .back {
+            transform: rotateY(180deg);
+        }
+
+        .quiz-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .choice-btn {
+            text-align: left;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .choice-btn.correct {
+            border-color: rgba(var(--olive-rgba), 0.9);
+            background: rgba(var(--olive-rgba), 0.08);
+        }
+
+        .choice-btn.incorrect {
+            background: rgba(255, 0, 0, 0.06);
+            border-color: rgba(255, 0, 0, 0.18);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- NAVBAR (fixed-top, spaced) -->
+        <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-glass navbar-fixed">
+            <div class="container-fluid navbar-container">
+                <a class="navbar-brand" href="#" onclick="showSection('library'); return false;">
+                    <span class="logo-leaf" aria-hidden="true">
+                        <!-- leaf SVG -->
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M3 12c0-6 7-11 14-9-3 7-6 12-12 12 0 0 1-4-2-3z" fill="white" opacity="0.98" />
+                        </svg>
+                    </span>
+                    Pocket Classroom
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><i class="fa fa-bars" style="color:var(--text-light)"></i></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link active" href="#" data-target="library">Library</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-target="author">Author</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-target="learn">Learn</a></li>
+                        <!-- theme toggle -->
+                        <li class="nav-item ms-2">
+                            <button id="themeToggle" class="icon-olive" title="Toggle theme"
+                                aria-label="Toggle theme"><i class="fa fa-moon"></i></button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- spacer -->
+        <div class="nav-spacer" aria-hidden="true"></div>
+
+        <main class="main-container" role="main">
+            <!-- Library title/subtitle outside content-box -->
+            <div id="libraryHeader">
+                <h1 id="libTitle" class="page-title">Library</h1>
+                <p id="libSubtitle" class="page-subtitle">Your capsules — organized and ready to learn.</p>
+            </div>
+
+            <!-- Library Section -->
+            <section id="library" class="animate-in" aria-labelledby="libTitle">
+                <div class="content-box" role="region" aria-label="Library content">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div></div>
+                        <div>
+                            <button id="newCapsuleBtnTop" class="submit-btn" title="New Capsule"><i
+                                    class="fa fa-plus me-2"></i>New Capsule</button>
+                        </div>
+                    </div>
+
+                    <!-- three equal cards -->
+                    <div class="lib-row" role="list" aria-label="Library cards">
+                        <div class="lib-card" role="listitem" tabindex="0" aria-label="HTML Basics capsule">
+                            <div>
+                                <h5>HTML Basics</h5>
+                                <div class="muted">Introduction to HTML structure</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <button class="icon-olive" title="Learn"
+                                        onclick="openCapsuleBySlug('html-basics')"><i
+                                            class="fa fa-book-open"></i></button>
+                                    <button class="icon-olive" title="Edit" onclick="editCapsuleDemo('html-basics')"><i
+                                            class="fa fa-pen"></i></button>
+                                </div>
+                                <div class="muted small">2 days ago</div>
+                            </div>
+                        </div>
+
+                        <div class="lib-card" role="listitem" tabindex="0" aria-label="JavaScript Foundation capsule">
+                            <div>
+                                <h5>JavaScript Foundation</h5>
+                                <div class="muted">Key function patterns and scope</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <button class="icon-olive" title="Learn"
+                                        onclick="openCapsuleBySlug('js-functions')"><i
+                                            class="fa fa-book-open"></i></button>
+                                    <button class="icon-olive" title="Edit" onclick="editCapsuleDemo('js-functions')"><i
+                                            class="fa fa-pen"></i></button>
+                                </div>
+                                <div class="muted small">4 hours ago</div>
+                            </div>
+                        </div>
+
+                        <div class="lib-card" role="listitem" tabindex="0" aria-label="Empty slot">
+                            <div>
+                                <h5>No more items</h5>
+                                <div class="muted">Create your first capsule to get started.</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <button class="icon-olive" title="Import"
+                                        onclick="document.getElementById('importJson').click()"><i
+                                            class="fa fa-file-import"></i></button>
+                                </div>
+                                <div class="muted small">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- saved capsules -->
+                    <div style="margin-top:18px;">
+                        <h5 style="margin-bottom:8px; margin-top:6px;">Saved Capsules</h5>
+                        <div id="savedCapsules" class="capsule-pills" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Export / Import JSON controls -->
+                    <div class="d-flex gap-2 justify-content-end mt-3">
+                        <input id="importJson" type="file" accept=".json" class="d-none" />
+                        <button class="submit-btn" onclick="exportJSON()" title="Export all capsules"><i
+                                class="fa fa-download me-2"></i>Export JSON</button>
+                        <button class="submit-btn" onclick="document.getElementById('importJson').click()"
+                            title="Import capsules JSON"><i class="fa fa-upload me-2"></i>Import JSON</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Author heading outside -->
+            <div id="authorHeader" class="mt-4">
+                <h1 id="authorTitle" class="page-title">Author</h1>
+                <p id="authorSubtitle" class="page-subtitle">Create or edit a learning capsule — notes & flashcards.</p>
+            </div>
+
+            <!-- Author Section -->
+            <section id="author" style="display:none" aria-labelledby="authorTitle">
+                <div class="content-box" role="region" aria-label="Author content">
+                    <form id="authorForm" class="row g-3" onsubmit="return saveCapsule(event);">
+                        <input type="hidden" id="capsuleId" value="" />
+                        <div class="col-md-6">
+                            <label class="form-label">Title</label>
+                            <div class="field-box" onclick="focusInside(this)"><input id="capsuleTitle"
+                                    class="form-control" placeholder="e.g. HTML Basics" required /></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Subject</label>
+                            <div class="field-box" onclick="focusInside(this)"><input id="capsuleSubject"
+                                    class="form-control" placeholder="e.g. Web" /></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Level</label>
+                            <div class="field-box" onclick="focusInside(this)">
+                                <select id="capsuleLevel" class="form-select">
+                                    <option>Beginner</option>
+                                    <option>Intermediate</option>
+                                    <option>Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Notes (one per line)</label>
+                            <div class="field-box" onclick="focusInside(this)"><textarea id="capsuleNotes"
+                                    class="form-control" rows="4" placeholder="Each line is a note"></textarea></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Flashcards (Front — Back)</label>
+                            <div id="flashcardRows"></div>
+                            <button type="button" class="submit-btn mt-2" id="addFlashcardBtn"><i
+                                    class="fa fa-plus me-2"></i>Add Card</button>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end gap-2">
+                            <button type="button" class="submit-btn" onclick="showSection('library')">Cancel</button>
+                            <button type="submit" class="submit-btn"><i class="fa fa-save me-2"></i>Save
+                                Capsule</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Learn heading outside -->
+            <div id="learnHeader" class="mt-4">
+                <h1 id="learnTitle" class="page-title">Learn</h1>
+                <p id="learnSubtitle" class="page-subtitle">Review notes and flashcards from your capsules.</p>
+            </div>
+
+            <!-- Learn Section -->
+            <section id="learn" style="display:none" aria-labelledby="learnTitle">
+                <div class="content-box" role="region" aria-label="Learn content">
+                    <div class="row g-3">
+                        <div class="col-lg-4">
+                            <div class="content-box">
+                                <h6>Choose Capsule</h6>
+                                <div class="field-box" onclick="focusInside(this)"><select id="learnCapsuleSelect"
+                                        class="form-select mb-2" aria-label="Choose capsule"></select></div>
+                                <div class="d-grid gap-2">
+                                    <button class="submit-btn" id="btnShowNotes">Notes</button>
+                                    <button class="submit-btn" id="btnShowFlash">Flashcards</button>
+                                    <button class="submit-btn" id="btnShowQuiz">Quiz</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div id="learnPane" class="learn-card">
+                                <div id="notesPane" style="display:none">
+                                    <div class="d-flex mb-2">
+                                        <input id="notesSearch" class="form-control" placeholder="Search notes..." />
+                                    </div>
+                                    <ol id="notesList"></ol>
+                                </div>
+                                <div id="flashPane" style="display:none">
+                                    <div id="flashContentWrapper" class="flashcard-shell">
+                                        <div id="flashContent" class="flashcard" role="button" tabindex="0"
+                                            aria-label="Flashcard (press Space to flip)">
+                                            <div class="side front" id="flashFront"></div>
+                                            <div class="side back" id="flashBack"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-3">
+                                        <div>
+                                            <button class="submit-btn" id="prevFlash"><i
+                                                    class="fa fa-chevron-left"></i></button>
+                                            <button class="submit-btn" id="nextFlash"><i
+                                                    class="fa fa-chevron-right"></i></button>
+                                        </div>
+                                        <div>
+                                            <button class="submit-btn" id="markKnown">Known</button>
+                                            <button class="submit-btn" id="markUnknown">Unknown</button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 muted small" id="flashProgress"></div>
+                                </div>
+
+                                <div id="quizPane" style="display:none">
+                                    <div id="quizContainer">
+                                        <!-- quiz card injected here -->
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-3">
+                                        <div id="quizProgressText" class="muted small">Quiz not started</div>
+                                        <div>
+                                            <button id="restartQuiz" class="submit-btn">Restart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="emptyPane" class="muted">Choose a capsule to start learning.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating Action Button -->
+        <button id="fabNew" class="fab" aria-label="Create new capsule" title="Create new capsule"><i
+                class="fa fa-plus"></i></button>
+
+        <!-- Footer with video as background only -->
+        <footer class="site-footer" role="contentinfo" aria-label="Footer">
+            <div class="footer-video-bg" aria-hidden="true">
+                <video autoplay muted loop playsinline class="bg-video">
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+
+            <div class="content-box footer-wrapper">
+                <div class="footer-inner row gx-4 gy-3 align-items-center">
+                    <div class="col-md-4">
+                        <div class="col-title">About Pocket Classroom</div>
+                        <p style="color:#fff; margin:0 0 8px 0;">Author & review compact capsules — flashcards and notes
+                            optimized for quick revision.</p>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="col-title">Pages</div>
+                        <ul class="list-unstyled" style="margin:0; padding:0;">
+                            <li><a href="#" onclick="showSection('library')">Home</a></li>
+                            <li><a href="#" onclick="showSection('author')">Author</a></li>
+                            <li><a href="#" onclick="showSection('learn')">Learn</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="col-title">Contact</div>
+                        <div style="color:#fff;">support@pocketclassroom.example</div>
+                        <div style="color:#fff; margin-top:6px;">+1 (555) 000-0000</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="col-title">Follow</div>
+                        <div class="footer-icons" style="margin-top:6px;">
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" title="Telegram"><i class="fa fa-paper-plane"></i></a>
+                            <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom w-100">© 2025 Pocket Classroom. Built with ❤.</div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* Complete controller: fixes quiz visibility, theme toggle, persistence, export/import schema, flash flip, known, autosave.
+           Minimal comments; small helpers; preserves your HTML/CSS exactly. */
+
+        (function () {
+            // Keys & schema
+            const INDEX_KEY = 'pc_capsules_index';
+            const CAPSULE_PREFIX = 'pc_capsule_';
+            const PROG_PREFIX = 'pc_progress_';
+            const EXPORT_SCHEMA = 'pocket-classroom/v1';
+
+            // state
+            let capsulesIndex = []; // meta list
+            let currentFlashCapsule = null;
+            let currentFlashIndex = 0;
+            let currentQuizState = null; // { capsuleId, questions: [...], idx, score, attempted }
+
+            // helpers
+            const $ = s => document.querySelector(s);
+            const now = () => Date.now();
+            const safeParse = (s) => { try { return JSON.parse(s); } catch (e) { return null; } };
+            const slugify = s => (s || 'capsule').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            const escapeHtml = s => String(s || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+            // storage helpers
+            function loadIndex() {
+                const raw = localStorage.getItem(INDEX_KEY);
+                if (!raw) {
+                    // try migration from old key if present
+                    const old = safeParse(localStorage.getItem('pocket_capsules_v1') || '[]');
+                    if (Array.isArray(old) && old.length) {
+                        capsulesIndex = [];
+                        old.forEach(c => {
+                            const id = c.id || `cap_${(c.createdAt || now())}`;
+                            localStorage.setItem(CAPSULE_PREFIX + id, JSON.stringify(c));
+                            capsulesIndex.unshift({ id, title: c.title || 'Untitled', subject: c.subject || '', level: c.level || 'Beginner', updatedAt: c.updatedAt || (c.createdAt || now()) });
+                        });
+                        localStorage.setItem(INDEX_KEY, JSON.stringify(capsulesIndex));
+                        localStorage.removeItem('pocket_capsules_v1');
+                        return;
+                    }
+                    capsulesIndex = [];
+                    return;
+                }
+                const parsed = safeParse(raw);
+                capsulesIndex = Array.isArray(parsed) ? parsed : [];
+            }
+            function saveIndex() { try { localStorage.setItem(INDEX_KEY, JSON.stringify(capsulesIndex)); } catch (e) { console.error(e); } }
+            function readCapsule(id) { return safeParse(localStorage.getItem(CAPSULE_PREFIX + id)); }
+            function writeCapsule(obj) {
+                try {
+                    localStorage.setItem(CAPSULE_PREFIX + obj.id, JSON.stringify(obj));
+                    const meta = { id: obj.id, title: obj.title || 'Untitled', subject: obj.subject || '', level: obj.level || 'Beginner', updatedAt: obj.updatedAt || now() };
+                    const existing = capsulesIndex.find(i => i.id === obj.id);
+                    if (existing) capsulesIndex = capsulesIndex.map(i => i.id === obj.id ? meta : i);
+                    else capsulesIndex.unshift(meta);
+                    saveIndex();
+                } catch (e) { console.error('writeCapsule', e); }
+            }
+            function deleteCapsuleFromStore(id) {
+                try { localStorage.removeItem(CAPSULE_PREFIX + id); localStorage.removeItem(PROG_PREFIX + id); capsulesIndex = capsulesIndex.filter(i => i.id !== id); saveIndex(); } catch (e) { console.error(e); }
+            }
+            function readProgress(id) { return safeParse(localStorage.getItem(PROG_PREFIX + id)) || {}; }
+            function saveProgress(id, payload) { try { localStorage.setItem(PROG_PREFIX + id, JSON.stringify(payload)); } catch (e) { console.error(e); } }
+
+            // UI: show/hide sections
+            const sections = { library: $('#library'), author: $('#author'), learn: $('#learn') };
+            window.showSection = function (id) {
+                Object.values(sections).forEach(s => { s.style.display = 'none'; s.classList.remove('animate-in'); });
+                const sec = sections[id] || sections.library; sec.style.display = '';
+                requestAnimationFrame(() => sec.classList.add('animate-in'));
+                $('#libTitle').classList.toggle('title-visible', id === 'library');
+                $('#libSubtitle').classList.toggle('title-visible', id === 'library');
+                $('#authorTitle').classList.toggle('title-visible', id === 'author');
+                $('#authorSubtitle').classList.toggle('title-visible', id === 'author');
+                $('#learnTitle').classList.toggle('title-visible', id === 'learn');
+                $('#learnSubtitle').classList.toggle('title-visible', id === 'learn');
+                if (id === 'learn') populateLearnSelect();
+                const collapseEl = document.getElementById('mainNav'); const bsCollapse = bootstrap.Collapse.getInstance(collapseEl);
+                if (bsCollapse && collapseEl.classList.contains('show')) bsCollapse.hide();
+            };
+
+            window.focusInside = function (container) { const input = container.querySelector('input,textarea,select'); if (input) input.focus(); };
+
+            // render library pills
+            function renderLibrary() {
+                const cont = $('#savedCapsules'); cont.innerHTML = '';
+                if (!capsulesIndex.length) { cont.innerHTML = '<div class="muted">No saved capsules yet.</div>'; return; }
+                capsulesIndex.forEach(c => {
+                    const el = document.createElement('div'); el.style.display = 'inline-flex';
+                    const btn = document.createElement('button'); btn.className = 'capsule-pill'; btn.title = c.title;
+                    btn.innerHTML = `<i class="fa fa-book-open"></i>&nbsp;<span>${escapeHtml(c.title)}</span>`;
+                    btn.onclick = () => openSaved(c.id);
+                    el.appendChild(btn);
+                    const editBtn = document.createElement('button'); editBtn.className = 'icon-olive'; editBtn.title = 'Edit';
+                    editBtn.style.marginLeft = '8px'; editBtn.innerHTML = '<i class="fa fa-pen"></i>'; editBtn.onclick = () => editCapsule(c.id);
+                    el.appendChild(editBtn);
+                    const delBtn = document.createElement('button'); delBtn.className = 'icon-olive'; delBtn.title = 'Delete';
+                    delBtn.style.marginLeft = '6px'; delBtn.innerHTML = '<i class="fa fa-trash"></i>'; delBtn.onclick = () => { if (!confirm('Delete this capsule?')) return; deleteCapsuleFromStore(c.id); renderLibrary(); };
+                    el.appendChild(delBtn);
+                    cont.appendChild(el);
+                });
+            }
+
+            // New capsule wiring
+            $('#newCapsuleBtnTop').addEventListener('click', openAuthorForNew);
+            $('#fabNew').addEventListener('click', openAuthorForNew);
+            function openAuthorForNew() { clearAuthorForm(); showSection('author'); setTimeout(() => $('#capsuleTitle').focus(), 220); }
+            function clearAuthorForm() { $('#capsuleId').value = ''; $('#capsuleTitle').value = ''; $('#capsuleSubject').value = ''; $('#capsuleLevel').value = 'Beginner'; $('#capsuleNotes').value = ''; $('#flashcardRows').innerHTML = ''; }
+
+            // flash rows
+            $('#addFlashcardBtn').addEventListener('click', () => addFlashRow());
+            function addFlashRow(front = '', back = '') {
+                const row = document.createElement('div'); row.className = 'd-flex gap-2 mb-2';
+                row.innerHTML = `<input class="form-control fc-front" placeholder="Front" value="${escapeHtml(front)}"/><input class="form-control fc-back" placeholder="Back" value="${escapeHtml(back)}"/><button type="button" class="submit-btn" title="Remove">×</button>`;
+                row.querySelector('button').addEventListener('click', () => row.remove());
+                $('#flashcardRows').appendChild(row);
+            }
+
+            // autosave (simple, non-intrusive)
+            let asTimer = null;
+            ['capsuleTitle', 'capsuleNotes', 'capsuleSubject', 'capsuleLevel'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', scheduleAutosave); });
+            function scheduleAutosave() {
+                clearTimeout(asTimer);
+                asTimer = setTimeout(() => {
+                    const title = $('#capsuleTitle').value.trim();
+                    const notes = $('#capsuleNotes').value.split('\n').map(s => s.trim()).filter(Boolean);
+                    const cards = Array.from(document.querySelectorAll('#flashcardRows > div')).map(div => { const inputs = div.querySelectorAll('input'); return { front: inputs[0].value.trim(), back: inputs[1].value.trim() }; }).filter(it => it.front || it.back);
+                    if (!title && !notes.length && !cards.length) return;
+                    const draft = { id: $('#capsuleId').value || `draft_${Date.now()}`, title, subject: $('#capsuleSubject').value.trim(), level: $('#capsuleLevel').value, notes, cards, updatedAt: Date.now(), draft: true };
+                    try { localStorage.setItem('pc_autosave', JSON.stringify(draft)); } catch (e) { /* noop */ }
+                }, 700);
+            }
+
+            // save capsule with validation
+            window.saveCapsule = function (e) {
+                e.preventDefault();
+                const idInput = $('#capsuleId'); const title = $('#capsuleTitle').value.trim();
+                if (!title) { alert('Title is required'); $('#capsuleTitle').focus(); return false; }
+                const subject = $('#capsuleSubject').value.trim(); const level = $('#capsuleLevel').value;
+                const notes = $('#capsuleNotes').value.split('\n').map(s => s.trim()).filter(Boolean);
+                const cards = Array.from(document.querySelectorAll('#flashcardRows > div')).map(div => { const inputs = div.querySelectorAll('input'); return { front: inputs[0].value.trim(), back: inputs[1].value.trim() }; }).filter(it => it.front || it.back);
+                if (!notes.length && !cards.length) { alert('Add at least one note or flashcard before saving.'); return false; }
+                const nowTs = Date.now(); let id = idInput.value || `cap_${nowTs}`;
+                // ensure unique id if collision
+                if (!idInput.value && readCapsule(id)) id = `cap_${nowTs}_${Math.floor(Math.random() * 1000)}`;
+                const existing = readCapsule(id);
+                const payload = { id, title, subject, level, notes, cards, updatedAt: nowTs, createdAt: existing ? existing.createdAt : nowTs, schema: EXPORT_SCHEMA };
+                writeCapsule(payload);
+                renderLibrary(); showSection('library'); try { localStorage.removeItem('pc_autosave'); } catch (e) { }
+                return false;
+            };
+
+            // populate learn select
+            function populateLearnSelect() {
+                const sel = $('#learnCapsuleSelect'); sel.innerHTML = '';
+                if (!capsulesIndex.length) { sel.innerHTML = '<option value="">-- no capsules --</option>'; return; }
+                capsulesIndex.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.text = c.title; sel.appendChild(o); });
+                sel.onchange = function () { const id = this.value; const c = readCapsule(id); loadLearnPane(c); };
+            }
+
+            // Learn Pane: notes, flash, quiz
+            function loadLearnPane(c) {
+                const notesPane = $('#notesPane'); const flashPane = $('#flashPane'); const quizPane = $('#quizPane'); const emptyPane = $('#emptyPane');
+                if (!c) { notesPane.style.display = flashPane.style.display = quizPane.style.display = 'none'; emptyPane.style.display = ''; return; }
+                // notes
+                const nl = $('#notesList'); nl.innerHTML = ''; (c.notes || []).forEach(n => { const li = document.createElement('li'); li.textContent = n; nl.appendChild(li); });
+                // flash
+                currentFlashCapsule = c; currentFlashIndex = 0; renderFlashCard();
+                $('#prevFlash').onclick = () => { currentFlashIndex = Math.max(0, currentFlashIndex - 1); renderFlashCard(); };
+                $('#nextFlash').onclick = () => { currentFlashIndex = Math.min((c.cards || []).length - 1, currentFlashIndex + 1); renderFlashCard(); };
+                $('#markKnown').onclick = () => markKnown(true);
+                $('#markUnknown').onclick = () => markKnown(false);
+                // quiz: build questions from capsule (simple mapping: use cards as Q/A when no quiz provided)
+                buildQuizFromCapsule(c);
+                // show flash by default
+                notesPane.style.display = 'none'; flashPane.style.display = ''; quizPane.style.display = 'none'; emptyPane.style.display = 'none';
+            }
+
+            function renderFlashCard() {
+                const frontEl = $('#flashFront'); const backEl = $('#flashBack'); const shell = $('#flashContent');
+                if (!currentFlashCapsule || !currentFlashCapsule.cards || !currentFlashCapsule.cards.length) {
+                    frontEl.textContent = 'No flashcards'; backEl.textContent = ''; shell.classList.remove('flipped'); $('#flashProgress').textContent = '';
+                    return;
+                }
+                const card = currentFlashCapsule.cards[currentFlashIndex] || { front: '', back: '' };
+                frontEl.textContent = card.front || '';
+                backEl.textContent = card.back || '';
+                shell.classList.remove('flipped');
+                updateFlashProgressText(currentFlashCapsule.id);
+            }
+
+            function updateFlashProgressText(capsuleId) {
+                const prog = readProgress(capsuleId) || {}; const known = Array.isArray(prog.knownFlashcards) ? prog.knownFlashcards.length : 0; const total = (currentFlashCapsule && currentFlashCapsule.cards) ? currentFlashCapsule.cards.length : 0;
+                $('#flashProgress').textContent = `Known: ${known} / ${total}`;
+            }
+
+            // flip handlers
+            $('#flashContent').addEventListener('click', () => $('#flashContent').classList.toggle('flipped'));
+            $('#flashContent').addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); $('#flashContent').classList.toggle('flipped'); } });
+
+            function markKnown(isKnown) {
+                if (!currentFlashCapsule) return;
+                const id = currentFlashCapsule.id;
+                const prog = readProgress(id) || {};
+                prog.knownFlashcards = Array.isArray(prog.knownFlashcards) ? prog.knownFlashcards : [];
+                const idx = currentFlashIndex;
+                if (isKnown) { if (!prog.knownFlashcards.includes(idx)) prog.knownFlashcards.push(idx); }
+                else { prog.knownFlashcards = prog.knownFlashcards.filter(i => i !== idx); }
+                saveProgress(id, prog); updateFlashProgressText(id);
+            }
+
+            // Open saved capsule by pill
+            window.openSaved = function (id) { const c = readCapsule(id) || null; showSection('learn'); setTimeout(() => { populateLearnSelect(); const sel = $('#learnCapsuleSelect'); if (c) sel.value = c.id; loadLearnPane(c); }, 220); };
+
+            // Export / Import with schema
+            window.exportJSON = function (perCapsuleId) {
+                try {
+                    if (perCapsuleId) {
+                        const c = readCapsule(perCapsuleId);
+                        if (!c) { alert('Capsule not found'); return; }
+                        const out = { schema: EXPORT_SCHEMA, type: 'capsule', capsule: c };
+                        downloadObject(out, `${slugify(c.title || c.id)}.json`); return;
+                    }
+                    const all = capsulesIndex.map(i => readCapsule(i.id)).filter(Boolean);
+                    const out = { schema: EXPORT_SCHEMA, type: 'capsule_collection', capsules: all };
+                    downloadObject(out, 'pocket_classroom_capsules.json');
+                } catch (e) { alert('Export failed'); console.error(e); }
+            };
+            function downloadObject(obj, filename) { const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+            $('#importJson').addEventListener('change', function (e) {
+                const f = this.files[0]; if (!f) return; const r = new FileReader();
+                r.onload = function (ev) {
+                    try {
+                        const data = safeParse(ev.target.result);
+                        if (!data) { alert('Invalid JSON file'); return; }
+                        const schema = data.schema || null;
+                        if (schema && schema !== EXPORT_SCHEMA) if (!confirm(`Imported schema "${schema}" differs. Continue?`)) return;
+                        if (data.type === 'capsule' && data.capsule) { importCapsuleObject(data.capsule); alert('Import successful'); }
+                        else if (data.type === 'capsule_collection' && Array.isArray(data.capsules)) { data.capsules.forEach(c => importCapsuleObject(c)); alert('Import successful'); }
+                        else if (Array.isArray(data)) { data.forEach(c => importCapsuleObject(c)); alert('Import successful (legacy)'); }
+                        else alert('Unsupported import format');
+                        renderLibrary();
+                    } catch (err) { alert('Invalid JSON file'); console.error(err); }
+                };
+                r.readAsText(f); this.value = '';
+            });
+
+            function importCapsuleObject(obj) {
+                if (!obj || !obj.title) { console.warn('Skipping invalid capsule', obj); return; }
+                let id = obj.id || `cap_${Date.now()}`;
+                if (readCapsule(id)) {
+                    // replace existing
+                    writeCapsule(Object.assign({}, obj, { id }));
+                } else {
+                    if (obj.id && readCapsule(obj.id)) id = `cap_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+                    writeCapsule(Object.assign({}, obj, { id }));
+                }
+            }
+
+            // edit capsule
+            window.editCapsule = function (id) {
+                const c = readCapsule(id); if (!c) return;
+                $('#capsuleId').value = c.id; $('#capsuleTitle').value = c.title; $('#capsuleSubject').value = c.subject || ''; $('#capsuleLevel').value = c.level || 'Beginner'; $('#capsuleNotes').value = (c.notes || []).join('\n'); const rows = $('#flashcardRows'); rows.innerHTML = ''; (c.cards || []).forEach(card => addFlashRow(card.front, card.back)); showSection('author'); setTimeout(() => $('#capsuleTitle').focus(), 220);
+            };
+
+            // demo helpers
+            window.editCapsuleDemo = function (slug) {
+                const c = readCapsule(slug); if (c) { editCapsule(slug); return; }
+                $('#capsuleId').value = slug; $('#capsuleTitle').value = slug === 'html-basics' ? 'HTML Basics (sample)' : 'JS Foundation (sample)'; $('#capsuleSubject').value = 'Sample'; $('#capsuleLevel').value = 'Beginner'; $('#capsuleNotes').value = 'Sample note 1\nSample note 2'; $('#flashcardRows').innerHTML = ''; addFlashRow('What is HTML?', 'HyperText Markup Language'); showSection('author'); setTimeout(() => $('#capsuleTitle').focus(), 220);
+            };
+            window.openCapsuleBySlug = function (slug) { const c = readCapsule(slug) || null; showSection('learn'); setTimeout(() => { populateLearnSelect(); const sel = $('#learnCapsuleSelect'); if (c) sel.value = c.id; loadLearnPane(c); }, 220); };
+
+            // Learn top buttons wiring
+            $('#btnShowNotes').addEventListener('click', () => {
+                const sel = $('#learnCapsuleSelect'); const id = sel.value; const c = readCapsule(id); if (!c) { alert('Select a capsule first.'); return; } $('#flashPane').style.display = 'none'; $('#notesPane').style.display = ''; $('#emptyPane').style.display = 'none'; const nl = $('#notesList'); nl.innerHTML = ''; (c.notes || []).forEach(n => { const li = document.createElement('li'); li.textContent = n; nl.appendChild(li); });
+            });
+            $('#btnShowFlash').addEventListener('click', () => {
+                const sel = $('#learnCapsuleSelect'); const id = sel.value; const c = readCapsule(id); if (!c) { alert('Select a capsule first.'); return; } $('#notesPane').style.display = 'none'; $('#flashPane').style.display = ''; $('#emptyPane').style.display = 'none'; loadLearnPane(c);
+            });
+            $('#btnShowQuiz').addEventListener('click', () => {
+                const sel = $('#learnCapsuleSelect'); const id = sel.value; const c = readCapsule(id); if (!c) { alert('Select a capsule first.'); return; } $('#notesPane').style.display = 'none'; $('#flashPane').style.display = 'none'; $('#emptyPane').style.display = 'none'; $('#quizPane').style.display = ''; buildQuizFromCapsule(c);
+            });
+
+            // notes search
+            let notesSearchTimer = null;
+            $('#notesSearch').addEventListener('input', (e) => {
+                clearTimeout(notesSearchTimer);
+                notesSearchTimer = setTimeout(() => {
+                    const q = e.target.value.trim().toLowerCase();
+                    const items = $('#notesList').querySelectorAll('li');
+                    items.forEach(li => li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none');
+                }, 180);
+            });
+
+            // keyboard: Space flips when flashPane visible; [ / ] cycles panes
+            document.addEventListener('keydown', (e) => {
+                if ($('#flashPane').style.display !== 'none') {
+                    if (e.code === 'Space') { e.preventDefault(); $('#flashContent').classList.toggle('flipped'); return; }
+                }
+                if (e.key === '[' || e.key === ']') {
+                    const order = ['notesPane', 'flashPane', 'quizPane'];
+                    let currentIdx = order.findIndex(k => document.getElementById(k).style.display !== 'none');
+                    if (currentIdx === -1) currentIdx = 0;
+                    if (e.key === '[') currentIdx = (currentIdx + order.length - 1) % order.length; else currentIdx = (currentIdx + 1) % order.length;
+                    order.forEach(k => document.getElementById(k).style.display = 'none');
+                    document.getElementById(order[currentIdx]).style.display = '';
+                }
+            });
+
+            // THEME toggle: preserve style exactly, but swap minor color variables for light theme
+            const themeBtn = $('#themeToggle');
+            function applyTheme(t) {
+                if (t === 'light') {
+                    document.documentElement.style.setProperty('--content-bg', '#f7f7f7');
+                    document.documentElement.style.setProperty('--text-light', '#0a0a0a');
+                    document.documentElement.style.setProperty('--glass-bg', 'rgba(255,255,255,0.9)');
+                    themeBtn.innerHTML = '<i class="fa fa-sun"></i>';
+                } else {
+                    // revert to default (dark)
+                    document.documentElement.style.setProperty('--content-bg', 'rgba(0, 0, 0, 0.95)');
+                    document.documentElement.style.setProperty('--text-light', '#efe9e6');
+                    document.documentElement.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.04)');
+                    themeBtn.innerHTML = '<i class="fa fa-moon"></i>';
+                }
+            }
+            function loadTheme() { const t = localStorage.getItem('pc_theme') || 'dark'; applyTheme(t); }
+            themeBtn.addEventListener('click', () => { const cur = localStorage.getItem('pc_theme') || 'dark'; const next = cur === 'dark' ? 'light' : 'dark'; localStorage.setItem('pc_theme', next); applyTheme(next); });
+
+            // QUIZ: build simple questions from capsule.cards if capsule.quiz not provided
+            function buildQuizFromCapsule(capsule) {
+                // questions structure: { q, choices:[], answerIndex, explanation? }
+                let questions = [];
+                // if capsule has explicit quiz property, use it (not in original UI but we accept)
+                if (capsule.quiz && Array.isArray(capsule.quiz) && capsule.quiz.length) {
+                    questions = capsule.quiz.map(q => ({ q: q.question || '', choices: q.choices || [], answerIndex: q.correctIndex || 0, explanation: q.explanation || '' }));
+                } else {
+                    // derive from cards: front = prompt, back = correct answer; create 3 distractors from other backs or placeholders
+                    const cards = (capsule.cards || []).filter(Boolean);
+                    for (let i = 0; i < cards.length; i++) {
+                        const correct = cards[i].back || '—';
+                        const otherBacks = cards.filter((_, idx) => idx !== i).map(c => c.back).filter(Boolean);
+                        const choices = [correct];
+                        // add up to 3 distractors
+                        while (choices.length < 4) {
+                            const pick = otherBacks.length ? otherBacks[Math.floor(Math.random() * otherBacks.length)] : `Option ${choices.length + 1}`;
+                            if (!choices.includes(pick)) choices.push(pick);
+                            else break; // avoid infinite loop
+                        }
+                        // if fewer than 4, fill dummy
+                        while (choices.length < 4) choices.push(`Alt ${choices.length + 1}`);
+                        // shuffle choices
+                        const order = shuffleArray(choices);
+                        const answerIndex = order.indexOf(correct);
+                        questions.push({ q: cards[i].front || `Question ${i + 1}`, choices: order, answerIndex, explanation: '' });
+                    }
+                }
+                currentQuizState = { capsuleId: capsule.id, questions, idx: 0, score: 0, attempted: 0, bestScoreUpdated: false };
+                renderQuizCard();
+            }
+
+            function renderQuizCard() {
+                const container = $('#quizContainer'); container.innerHTML = '';
+                if (!currentQuizState || !currentQuizState.questions || !currentQuizState.questions.length) {
+                    container.innerHTML = '<div class="muted">No quiz questions available for this capsule.</div>';
+                    $('#quizProgressText').textContent = 'Quiz not available';
+                    return;
+                }
+                const i = currentQuizState.idx;
+                const q = currentQuizState.questions[i];
+                const card = document.createElement('div'); card.className = 'quiz-card';
+                const qh = document.createElement('div'); qh.style.marginBottom = '12px'; qh.innerHTML = `<strong>Q ${i + 1} / ${currentQuizState.questions.length}</strong><div style="margin-top:6px;">${escapeHtml(q.q)}</div>`;
+                card.appendChild(qh);
+                q.choices.forEach((ch, ci) => {
+                    const btn = document.createElement('button'); btn.className = 'btn btn-outline-secondary choice-btn'; btn.innerHTML = `<strong>${String.fromCharCode(65 + ci)}.</strong>&nbsp; ${escapeHtml(ch)}`;
+                    btn.addEventListener('click', () => selectQuizChoice(ci, btn, q.answerIndex));
+                    card.appendChild(btn);
+                });
+                container.appendChild(card);
+                $('#quizProgressText').textContent = `Progress: ${currentQuizState.idx + 1} / ${currentQuizState.questions.length}`;
+                // restart button
+                $('#restartQuiz').onclick = () => { currentQuizState.idx = 0; currentQuizState.score = 0; currentQuizState.attempted = 0; renderQuizCard(); };
+            }
+
+            function selectQuizChoice(choiceIndex, btnEl, correctIndex) {
+                // disable further clicks on choices
+                const choices = btnEl.parentElement.querySelectorAll('.choice-btn');
+                choices.forEach(b => b.disabled = true);
+                // mark styles
+                if (choiceIndex === correctIndex) {
+                    btnEl.classList.add('correct');
+                    currentQuizState.score += 1;
+                } else {
+                    btnEl.classList.add('incorrect');
+                    // highlight correct one
+                    const idxCorrect = Array.from(choices).findIndex(b => b.innerHTML.indexOf(String.fromCharCode(65 + correctIndex) + '.') === 0 || b === choices[correctIndex]);
+                    if (choices[idxCorrect]) choices[idxCorrect].classList.add('correct');
+                }
+                currentQuizState.attempted += 1;
+                // brief delay then next
+                setTimeout(() => {
+                    if (currentQuizState.idx < currentQuizState.questions.length - 1) {
+                        currentQuizState.idx += 1; renderQuizCard();
+                    } else {
+                        finishQuiz();
+                    }
+                }, 700);
+            }
+
+            function finishQuiz() {
+                const total = currentQuizState.questions.length;
+                const percent = Math.round((currentQuizState.score / total) * 100);
+                // save best score
+                const prog = readProgress(currentQuizState.capsuleId) || {};
+                prog.bestScore = Math.max(prog.bestScore || 0, percent);
+                saveProgress(currentQuizState.capsuleId, prog);
+                $('#quizContainer').innerHTML = `<div class="muted">Quiz complete — score: <strong>${percent}%</strong> (${currentQuizState.score}/${total})</div>`;
+                $('#quizProgressText').textContent = `Best: ${prog.bestScore || percent}%`;
+                // update library index display immediately
+                loadIndex(); renderLibrary();
+            }
+
+            function shuffleArray(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+            // wire navbar links
+            document.querySelectorAll('.nav-link[data-target]').forEach(a => {
+                a.addEventListener('click', function (e) { e.preventDefault(); const tgt = this.getAttribute('data-target'); showSection(tgt); const bs = bootstrap.Collapse.getInstance(document.getElementById('mainNav')); if (bs) bs.hide(); });
+            });
+
+            // notes search (already wired above)
+            // keyboard handlers already wired above
+
+            // THEME initial load
+            (function initTheme() { const t = localStorage.getItem('pc_theme') || 'dark'; if (t === 'light') { document.documentElement.style.setProperty('--content-bg', '#f7f7f7'); document.documentElement.style.setProperty('--text-light', '#0a0a0a'); document.documentElement.style.setProperty('--glass-bg', 'rgba(255,255,255,0.9)'); $('#themeToggle').innerHTML = '<i class="fa fa-sun"></i>'; } else { document.documentElement.style.setProperty('--content-bg', 'rgba(0, 0, 0, 0.95)'); document.documentElement.style.setProperty('--text-light', '#efe9e6'); document.documentElement.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.04)'); $('#themeToggle').innerHTML = '<i class="fa fa-moon"></i>'; } })();
+
+            // initial load
+            function loadIndex() { loadIndexInternal(); } // wrapper to avoid name collision
+            function loadIndexInternal() { const raw = localStorage.getItem(INDEX_KEY); if (!raw) { const old = safeParse(localStorage.getItem('pocket_capsules_v1') || '[]'); if (Array.isArray(old) && old.length) { capsulesIndex = []; old.forEach(c => { const id = c.id || `cap_${(c.createdAt || now())}`; localStorage.setItem(CAPSULE_PREFIX + id, JSON.stringify(c)); capsulesIndex.unshift({ id, title: c.title || 'Untitled', subject: c.subject || '', level: c.level || 'Beginner', updatedAt: c.updatedAt || (c.createdAt || now()) }); }); localStorage.setItem(INDEX_KEY, JSON.stringify(capsulesIndex)); localStorage.removeItem('pocket_capsules_v1'); return; } capsulesIndex = []; return; } const parsed = safeParse(raw); capsulesIndex = Array.isArray(parsed) ? parsed : []; }
+            // run initial
+            loadIndexInternal();
+            renderLibrary();
+            showSection('library');
+
+        })();
+    </script>
+
+</body>
+
+</html>
